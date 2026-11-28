@@ -1,0 +1,4 @@
+venv/
+*.pt
+*.mp3
+__pycache__/
