@@ -1,0 +1,2 @@
+split,samples,mse,mae,selected_epoch,selection_metric
+test,2710,0.012230856216261748,0.08831860227338502,9,validation_mse

@@ -64,7 +64,7 @@ def main():
     )
 
     # The CNN and baseline use the same fixed train/validation partition.
-    train_set, validation_set = load_datasets("mock_dataset.pt")
+    train_set, validation_set = load_datasets("deam_dataset.pt")
 
     train_loader = DataLoader(train_set, batch_size=32, shuffle=False)
     validation_loader = DataLoader(

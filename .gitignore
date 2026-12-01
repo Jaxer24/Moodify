@@ -1,0 +1,11 @@
+venv/
+*.pt
+!best_cnn_model.pt
+!deam_tuned_v1_model.pt
+!deam_tuned_v2_model.pt
+*.mp3
+*.wav
+*.flac
+*.ogg
+Inference Songs/
+__pycache__/

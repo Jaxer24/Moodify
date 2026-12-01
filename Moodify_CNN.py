@@ -1,10 +1,11 @@
 import random
+from pathlib import Path
 
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-# Import the function that loads the saved training and validation datasets from mock_dataset.pt
+# Import the function that loads the saved training and validation datasets
 from data_loader import load_datasets
 
 # Fix the random seed for reproducibility
@@ -103,6 +104,10 @@ def evaluate(model, loader, device):
 
 
 def main():
+    if Path("best_cnn_model.pt").exists():
+        raise FileExistsError(
+            "best_cnn_model.pt already exists; use train_deam_tuned.py with a new run name"
+        )
     # Train on the GPU if one is available, otherwise use the CPU
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -110,7 +115,7 @@ def main():
 
     # Load the pre-generated split so training data is consistent with the
     # baseline and validation data remains held out
-    train_set, validation_set = load_datasets("mock_dataset.pt")
+    train_set, validation_set = load_datasets("deam_dataset.pt")
 
     # Create batches of training examples
     # Shuffle training examples between epochs to prevent the model from relying on the order of the data

@@ -19,12 +19,12 @@ class SpectrogramDataset(Dataset):
 
 
 # Load the saved tensors and create the train and validation datasets
-def load_datasets(path="mock_dataset.pt"):
+def load_datasets(path="deam_dataset.pt"):
     # Load onto CPU so data loading works regardless of where training runs
     # weights_only limits deserialization to tensors and other safe primitives
     data = torch.load(path, map_location="cpu", weights_only=True)
 
-    # Both datasets reference the same tensors but select disjoint saved splits
+    # Select the saved training and validation splits.
     train_dataset = SpectrogramDataset(
         data["spectrograms"],
         data["labels"],
